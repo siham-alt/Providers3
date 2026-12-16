@@ -1,0 +1,20 @@
+services:
+  app:
+    build: ./app
+    ports:
+      - "3000:3000"
+    environment:
+      - PROVIDERS=http://provider1:4000,http://provider2:4000,http://provider3:4000
+    depends_on:
+      - provider1
+      - provider2
+      - provider3
+
+  provider1:
+    build: ./provider1
+
+  provider2:
+    build: ./provider2
+
+  provider3:
+    build: ./provider3
